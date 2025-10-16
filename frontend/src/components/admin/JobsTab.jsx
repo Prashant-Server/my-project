@@ -79,7 +79,12 @@ const JobsTab = ({ jobs, clients, refreshData }) => {
           client_id: formData.client_id,
           description: formData.description
         };
-        await axios.post(`${API}/admin/jobs`, jobData, config);
+        const response = await axios.post(`${API}/admin/jobs`, jobData, config);
+        
+        // If images were uploaded, update the job with images
+        if (images.length > 0) {
+          await axios.put(`${API}/admin/jobs/${response.data.id}`, { images: images }, config);
+        }
         toast.success('Job created successfully');
       }
 
